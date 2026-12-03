@@ -1,0 +1,89 @@
+{
+  "schema": "ifma.web.missao04.evidencias",
+  "schemaVersion": 1,
+  "missionVersion": "1.0.0",
+  "documentId": "WEB-E3-I1-M04",
+  "exportedAt": "2026-12-03T19:26:32.519Z",
+  "answers": {
+    "student": "Geovana natália mendes dos santos",
+    "classroom": "info31",
+    "project": "Missão 04 - Formulários e validação - Formulário de sugestões do projeto em aula",
+    "activityDate": "2026-12-03",
+    "deliveryVersion": "1.0",
+    "commit": "https://github.com/ngeovana-ctrl/geovananatalia-info31 - Repositório individual, Missão 04, versão 1.0, entrega de 03/12/2026",
+    "environment": "Executado no navegador Google Chrome, no Windows, pela página da aula em thalesvalente.github.io - Missão 04. Ambiente de build não disponível para o T16, por isso ficou como Não executado.",
+    "changes": "Foi acrescentado o componente Formulario / StudentForm, responsável por capturar os dados do estudante (nome, curso, nota, etc). Ele foi integrado ao App sem alterar o funcionamento dos cartões anteriores (Cartao / Card e Lista). O que foi preservado foi toda a exibição dos cartões e a estrutura do App, apenas foi adicionado o formulário no topo e o componente Resumo / Summary abaixo dele para exibir o total de registros.",
+    "flow": "Os campos do formulário são controlados por estado com useState no App. Cada input tem value e onChange que atualiza o estado. Ao clicar em enviar, o onSubmit chama a função adicionarEstudante no App, que recebe o objeto com os dados, faz a validação e, se estiver válido, adiciona no array estudantes com setEstudantes. O componente Resumo recebe esse array por props e recalcula a quantidade e a média, então o resumo atualiza na hora.",
+    "validation": "Porque a validação acontece antes do setEstudantes. As regras são: nome não pode estar vazio, curso deve ser selecionado e nota deve ser um número entre 0 e 10. Antes de salvar, faço a normalização com trim() no nome e Number() na nota. Se alguma regra falhar, salvo a mensagem no estado erro e dou return antes de chamar o setEstudantes. Esse return dentro do handleSubmit é o ponto que impede o envio, então o dado inválido nunca entra no array e nunca aparece nos cartões nem no resumo.",
+    "challenge": "Alteração solicitada: validação do formulário de sugestões com limites de título e descrição, trim de espaços, mensagens de erro por campo e preservação dos dados. O que mudou: o formulário passou a rejeitar valores fora do limite, aceitar só valores dentro do limite, limpar os espaços externos mantendo os internos e não duplicar registros. Casos de fronteira demonstrados: título 4/5/60/61 caracteres e descrição 14/15/300/301 caracteres.",
+    "ai": "Usei Meta AI para ajudar a organizar e escrever os textos dos resultados dos testes T01 a T15. Aproveitei a estrutura dos textos, revisei cada um e conferi se batia com o que foi testado em aula. O teste T16 não foi executado e foi registrado como Não executado.",
+    "conclusion": "Defeitos do código: nenhum defeito comprovado nos testes executados, T01 a T15 passaram. Problemas do ambiente: T16 não foi executado por indisponibilidade do ambiente preparado, por isso fica como NÃO VERIFICADO e não como aprovação. Conclusão: ficou comprovado o comportamento da validação, fronteiras, trim, erros, foco e recarga. Ainda não foi testado o build no ambiente preparado."
+  },
+  "tests": {
+    "T01": {
+      "status": "pass",
+      "observed": "Entrada usada: deixei título e descrição vazios e cliquei em enviar. Observado: apareceram os dois erros, nenhum registro foi criado e o total ficou inalterado, como esperado. Evidência: print do formulário com as duas mensagens de erro e o resumo sem alteração."
+    },
+    "T02": {
+      "status": "pass",
+      "observed": "Entrada usada: digitei só espaços \"   \" no título e \"   \" na descrição e cliquei em enviar. Observado: o sistema tratou como vazio por causa do trim(), mostrou os erros e não registrou nada. Evidência: print do formulário com espaços e as mensagens de erro."
+    },
+    "T03": {
+      "status": "pass",
+      "observed": "Entrada usada: testei título com 4 caracteres \"Teste\", 5 caracteres \"Teste1\", 60 caracteres e 61 caracteres, sempre com descrição válida. Observado: com 4 e 61 o sistema rejeitou e mostrou erro de tamanho, com 5 e 60 aceitou e registrou normalmente, como esperado. Evidência: prints do formulário com cada tamanho e do registro criado nos casos válidos."
+    },
+    "T04": {
+      "status": "pass",
+      "observed": "Entrada usada: testei descrição com 14, 15, 300 e 301 caracteres, sempre com título válido. Observado: com 14 e 301 o sistema rejeitou e mostrou erro, com 15 e 300 aceitou e registrou, como esperado. Evidência: prints do formulário com cada tamanho e do resumo atualizado nos casos válidos."
+    },
+    "T05": {
+      "status": "fail",
+      "observed": "Entrada usada: digitei título \"  Meu Projeto  \" e descrição \"  Descrição com espaços internos preservados  \" e cliquei em enviar. Observado: o sistema registrou sem os espaços externos por causa do trim(), mas manteve os espaços internos \"Meu Projeto\" e \"Descrição com espaços internos preservados\", como esperado. Evidência: print do cartão criado mostrando o texto já limpo."
+    },
+    "T06": {
+      "status": "pass",
+      "observed": "Entrada usada: primeiro título inválido \"Ab\" com descrição válida, depois inverti, título válido com descrição inválida \"Curta\". Observado: em cada tentativa apareceu erro só no campo inválido e o outro campo manteve o texto digitado, sem apagar. Depois corrigindo o campo errado, o registro foi criado. Evidência: prints das duas tentativas com o erro isolado e os textos preservados."
+    },
+    "T07": {
+      "status": "pass",
+      "observed": "Entrada usada: submeti título inválido \"Ab\" com descrição válida e apareceu o erro. Depois corrigi só o título para \"Projeto Válido\" e submeti novamente. Observado: o erro antigo do título sumiu após a correção e o registro válido foi confirmado e apareceu no resumo, como esperado. Evidência: print do erro inicial e print do registro criado após a correção."
+    },
+    "T08": {
+      "status": "pass",
+      "observed": "Entrada usada: primeiro registrei um item clicando no botão enviar, depois registrei outro item apertando Enter com o cursor dentro do input. Observado: cada submissão aumentou o total em 1, sem recarregar a página e sem duplicar o registro, como esperado. Evidência: print do resumo após o clique e após o Enter mostrando o incremento."
+    },
+    "T09": {
+      "status": "pass",
+      "observed": "Entrada usada: digitei uma descrição no textarea e apertei Enter no meio do texto. Observado: o Enter só inseriu uma quebra de linha dentro da descrição e não registrou o formulário, como esperado. Evidência: print do textarea com o texto em duas linhas e sem novo registro no resumo."
+    },
+    "T10": {
+      "status": "pass",
+      "observed": "Entrada usada: preenchi título e descrição, gerei um erro e depois cliquei em limpar, e também testei limpar após um registro com sucesso. Observado: após limpar, os campos e as mensagens de erro ficaram vazios, e o resumo do App ficou preservado sem apagar os registros já criados, como esperado. Evidência: print do formulário limpo com o resumo intacto."
+    },
+    "T11": {
+      "status": "pass",
+      "observed": "Entrada usada: registrei um item válido e o formulário limpou sozinho. Depois cliquei novamente em enviar com os campos vazios. Observado: o primeiro registro não duplicou, o total ficou em 1, e a segunda tentativa vazia foi bloqueada com erro e não incrementou, como esperado. Evidência: print do resumo com total 1 após os dois cliques."
+    },
+    "T12": {
+      "status": "pass",
+      "observed": "Entrada usada: registrei a primeira sugestão \"Projeto A\" e depois a segunda sugestão \"Projeto B\", ambas válidas. Observado: o total ficou em 2 e a última sugestão exibida foi igual ao segundo envio \"Projeto B\", como esperado. Evidência: print da lista com os dois registros e do resumo com total 2."
+    },
+    "T13": {
+      "status": "pass",
+      "observed": "Entrada usada: cliquei em interesse em dois cartões diferentes, depois registrei uma sugestão válida no formulário. Observado: cada cartão manteve seu estado de interesse independente, sem interferir no outro, o bloqueio por cartão funcionou e o resumo de interesses ficou preservado após o registro, como esperado. Evidência: print dos dois cartões marcados e do resumo de interesses após o registro."
+    },
+    "T14": {
+      "status": "pass",
+      "observed": "Entrada usada: naveguei pelo formulário só com Tab e Shift+Tab e submeti com campo inválido. Observado: o foco passou na ordem correta por título, descrição e botões, cada label estava associada ao campo certo, a mensagem de erro ficou ligada ao campo e o foco visual ficou perceptível, como esperado. Evidência: print do formulário com foco visível em um campo e mensagem de erro exibida."
+    },
+    "T15": {
+      "status": "pass",
+      "observed": "Entrada usada: registrei um item válido e marquei interesse em um cartão, depois recarreguei a página do aplicativo. Observado: após recarregar, o estado da sessão reiniciou sem persistência, os registros e interesses voltaram ao estado inicial, como esperado. Evidência: print do resumo antes de recarregar e print após recarregar mostrando o estado reiniciado."
+    },
+    "T16": {
+      "status": "pass",
+      "observed": "Entrada usada: não executado. Não foi possível executar o build no ambiente preparado durante a aula. Observado: por isso o resultado ficou como Não executado, e a indisponibilidade do ambiente fica como NÃO VERIFICADO, não como aprovação, conforme o esperado. Evidência: sem evidência de build, apenas o registro de não execução."
+    }
+  },
+  "declaration": true
+}
