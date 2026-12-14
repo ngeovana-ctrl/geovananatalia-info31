@@ -1,0 +1,10 @@
+{
+  "c0": true,
+  "e0": "observei por 60 segundos sem mexer no código. Quando apertei Salvar, não senti que o botão foi apertado. O botão parece pequeno pra o dedo no celular. Quando salvei \"abc\", aparece o erro, mas não ficou claro que ele sumiu quando corrigi.",
+  "c1": true,
+  "e1": "Testei o layout no navegador sem mexer na regra do negócio.",
+  "c2": true,
+  "e2": "Testei o toque no navegador.",
+  "c3": true,
+  "e3": "Fizemos o teste cego com troca de dubla."
+}
